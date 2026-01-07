@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: transportadora-backend
+    env: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: 
+          name: transportadora-db
+          property: connectionString
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PORT
+        value: 10000 # Render will set this dynamically, but a default is good
+
+  - type: pserv
+    name: transportadora-db
+    env: postgres
+    ipAllowList: [] # Allow all IPs for connections
+    plan: free
